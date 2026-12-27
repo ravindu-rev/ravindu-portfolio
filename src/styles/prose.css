@@ -1,0 +1,56 @@
+/* Text from Markdown files. */
+.prose {
+  color: var(--color-copy);
+  line-height: 1.65;
+}
+.prose > * + * {
+  margin-top: 1.1em;
+}
+.prose h2 {
+  margin-top: 2.75rem;
+  color: var(--color-ink);
+  font-size: clamp(1.875rem, 2.9vw, 2.625rem);
+  font-weight: 860;
+  font-stretch: 60%;
+  line-height: 1;
+}
+.prose h2 + * {
+  margin-top: 0.9rem;
+}
+.prose > h2:first-child {
+  margin-top: 0;
+}
+.prose h3 {
+  margin-top: 2rem;
+  font-size: 1.5rem;
+  font-weight: 820;
+  font-stretch: 68%;
+  line-height: 1.05;
+}
+.prose ul {
+  padding-left: 1.15rem;
+  list-style: square;
+}
+.prose li + li {
+  margin-top: 0.6em;
+}
+.prose li::marker {
+  color: var(--color-ink);
+}
+.prose a {
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: underline 2px;
+  text-underline-offset: 0.25em;
+}
+.prose strong {
+  color: var(--color-ink);
+  font-weight: 650;
+}
+.prose code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.1875rem;
+  background: rgb(20 21 21 / 0.1);
+  font-family: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}

@@ -1,0 +1,138 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Still from "@/components/Still.astro";
+
+interface Props {
+  story: CollectionEntry<"home">["data"]["stories"][number];
+  /** The picture the points form, and its height in widths. */
+  picture: "kafka" | "machines" | "hours" | "page";
+  shape: number;
+  /** The same for small screens, if the picture is another one there. */
+  small?: number;
+  /** Where the words stand on large screens. */
+  words: "left" | "right" | "above";
+}
+const { story, picture, shape, small = shape, words } = Astro.props;
+---
+
+<section class:list={["story", words]} style={`--shape: ${shape}; --small: ${small}`}>
+  <div class="in" data-sticky>
+    <div class="words">
+      <h2 class="type-section">{story.title}</h2>
+      <div class="text">
+        <p>{story.text}</p>
+        <p class="mt-5"><a class="link" href={`/work/${story.project.id}`}>{story.link}</a></p>
+      </div>
+    </div>
+    <figure>
+      <div class="box" data-stage={picture}><Still name={story.project.id} class="still" /></div>
+      <figcaption class="type-small">{story.caption}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .in {
+    display: grid;
+    gap: 2.5rem;
+    padding: 4.5rem var(--gutter);
+  }
+  .text {
+    max-width: 34rem;
+    margin-top: 1.25rem;
+    color: var(--color-copy);
+  }
+  .box {
+    width: 100%;
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+  .still {
+    display: block;
+    width: 100%;
+  }
+  figcaption {
+    max-width: 34rem;
+    margin: 1.25rem auto 0;
+    color: var(--color-muted);
+  }
+  .story:global(:has([data-stage="page"])) .box {
+    width: 82%;
+  }
+
+  @media (min-width: 56rem) {
+    .in {
+      min-height: 100svh;
+      align-items: center;
+      grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+      gap: clamp(3rem, 7vw, 8rem);
+      padding-block: 3rem;
+    }
+    .right .in {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    }
+    .right .words {
+      order: 2;
+    }
+    .box,
+    .story:global(:has([data-stage="page"])) .box {
+      width: min(100%, calc((100svh - 11rem) / var(--shape)));
+      max-width: none;
+    }
+    .left .box {
+      margin-right: 0;
+    }
+    .right .box {
+      margin-left: 0;
+    }
+    figcaption {
+      max-width: none;
+      margin-inline: 0;
+    }
+    .left figcaption {
+      text-align: right;
+    }
+    .above .in {
+      align-content: center;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .above .words {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 4rem;
+      align-items: end;
+    }
+    .above .text {
+      margin-top: 0;
+    }
+    .above .box {
+      width: min(100%, calc((100svh - 23rem) / var(--shape)));
+      margin-inline: 0;
+    }
+  }
+  /* the live studio draws the pictures itself */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-studio="off"])) .still {
+      display: none;
+    }
+    :global(html:not([data-studio="off"])) .box {
+      aspect-ratio: 1 / var(--shape);
+    }
+  }
+  @media (max-width: 55.99rem) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-studio="off"])) .box {
+      aspect-ratio: 1 / var(--small);
+    }
+  }
+  /* large screens: the words wait while the points build the picture */
+  @media (min-width: 56rem) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    :global(html:not([data-studio="off"])) .story {
+      height: 190vh;
+    }
+    :global(html:not([data-studio="off"])) .in {
+      position: sticky;
+      top: 0;
+    }
+  }
+</style>

@@ -1,0 +1,108 @@
+---
+import Portrait from "@/components/Portrait.astro";
+import Base from "@/layouts/Base.astro";
+import { getPage } from "@/lib/content";
+import { person } from "@/lib/site";
+
+const text = await getPage("about");
+const { portraitAlt } = await getPage("home");
+const paragraphs = (value: string) => value.trim().split(/\n\s*\n/);
+---
+
+<Base title={text.title} description={text.description} type="profile" schema={[{ "@type": "ProfilePage", mainEntity: person }]} trail={[{ name: text.heading, path: "/about" }]}>
+  <div class="top wide">
+    <div class="words">
+      <h1 class="type-page">{text.heading}</h1>
+      <dl>
+        {
+          text.facts.map(({ label, value }) => (
+            <div>
+              <dt class="text-muted">{label}</dt>
+              <dd class="font-medium">{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <div class="person"><Portrait alt={portraitAlt} first sizes="(min-width: 56rem) 38rem, 92vw" /></div>
+  </div>
+  <div class="wide border-t-2 border-ink">
+    {
+      text.sections.map(({ heading, text: body, points }) => (
+        <section class="part">
+          <h2>{heading}</h2>
+          <div class="max-w-[42rem] text-copy">
+            {body && paragraphs(body).map((p) => <p class="mt-4 first:mt-0">{p}</p>)}
+            {points && (
+              <ul class="grid gap-6">
+                {points.map((point) => (
+                  <li>
+                    <h3 class="font-text font-semibold text-ink">{point.title}</h3>
+                    <p class="mt-1">{point.text}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .top {
+    position: relative;
+    overflow: clip;
+    padding-top: 7rem;
+  }
+  dl {
+    display: grid;
+    gap: 0.9rem;
+    max-width: 24rem;
+    margin-top: 2.5rem;
+  }
+  .person {
+    width: min(92vw, 30rem);
+    aspect-ratio: 1150 / 1350;
+    margin: 2.5rem auto 0;
+  }
+  .person :global(img) {
+    height: auto;
+  }
+  .part {
+    display: grid;
+    gap: 1rem 3rem;
+    padding-block: 2.5rem;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .part h2 {
+    font-weight: 860;
+    font-stretch: 58%;
+    font-size: clamp(2rem, 3.5vw, 3.25rem);
+    line-height: 0.96;
+  }
+  @media (min-width: 56rem) {
+    .top {
+      min-height: min(100svh, 62rem);
+      padding-top: 9rem;
+      padding-bottom: 4rem;
+    }
+    .words {
+      width: 48%;
+    }
+    .person {
+      position: absolute;
+      top: 6rem;
+      right: 4vw;
+      width: auto;
+      height: calc(max(100svh, 40rem) * 1.12);
+      aspect-ratio: 1150 / 1993;
+      margin: 0;
+    }
+    .part {
+      grid-template-columns: 1fr 1.35fr;
+      padding-block: 3.25rem;
+    }
+  }
+</style>

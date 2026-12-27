@@ -1,0 +1,184 @@
+@import "tailwindcss";
+@import "./prose.css" layer(components);
+
+/* The look comes from the photo: a gray studio wall, a black shirt, black letters. Colour is light. */
+@theme {
+  --color-*: initial;
+  --color-ink: #141515;
+  --color-copy: #2a2e2d; /* running text */
+  --color-muted: #414645; /* labels and dates */
+  --color-rule: rgb(20 21 21 / 0.24);
+  --color-wall: #d0d5d3;
+  --color-lit: #e3e5e3;
+  --color-shade: #aeb4b2;
+  --color-paper: #f3f4f3; /* text on ink */
+  --color-ash: #b4b9b7; /* quiet text on ink */
+
+  --font-text: var(--font-studio-text);
+  --font-head: var(--font-anybody);
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem; /* 640 */
+  --breakpoint-md: 56rem; /* 896 */
+  --breakpoint-lg: 68rem; /* 1088 */
+}
+
+:root {
+  --gutter: clamp(1.125rem, 2.8vw, 3.5rem);
+  --section: clamp(5.5rem, 10vw, 10rem);
+  --lamp: #ffffff;
+  accent-color: var(--color-ink);
+  scrollbar-color: var(--color-ink) transparent;
+}
+
+@property --lamp {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+@layer base {
+  html {
+    background: var(--color-wall);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 2rem;
+  }
+  body {
+    position: relative;
+    color: var(--color-ink);
+    font-family: var(--font-text);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    /* the light of the lamp on the wall, the same as in the live studio at rest */
+    background:
+      radial-gradient(120vmax 100vmax at 58% 18vh, color-mix(in oklab, var(--color-lit), var(--lamp) 34%), color-mix(in oklab, var(--color-wall), var(--lamp) 22%) 45%, color-mix(in oklab, var(--color-shade), var(--lamp) 12%)) fixed;
+  }
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-head);
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* ---- type, largest to smallest: the width of the letters on the wall, wider as the size goes down */
+@utility type-page {
+  font-size: clamp(3.75rem, 11.5vw, 10rem);
+  font-weight: 900;
+  font-stretch: 54%;
+  line-height: 0.86;
+  letter-spacing: -0.004em;
+}
+@utility type-section {
+  font-size: clamp(2.875rem, 5.9vw, 5.5rem);
+  font-weight: 880;
+  font-stretch: 58%;
+  line-height: 0.92;
+}
+@utility type-item {
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  font-weight: 840;
+  font-stretch: 66%;
+  line-height: 1.02;
+}
+@utility type-lead {
+  font-size: clamp(1.25rem, 1.65vw, 1.5rem);
+  line-height: 1.45;
+}
+@utility type-small {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* ---- layout */
+@utility wide {
+  width: 100%;
+  padding-inline: var(--gutter);
+}
+
+/* ---- links and buttons */
+@utility link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: text-underline-offset 140ms ease-out;
+  &:hover {
+    text-underline-offset: 0.14em;
+  }
+}
+@utility button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding-inline: 1.5rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 0.25rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease-out,
+    color 140ms ease-out;
+  &:hover {
+    background: transparent;
+    color: var(--color-ink);
+  }
+}
+@utility button-line {
+  background: transparent;
+  color: var(--color-ink);
+  &:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: none;
+  }
+  body > header,
+  body > footer {
+    display: none;
+  }
+}

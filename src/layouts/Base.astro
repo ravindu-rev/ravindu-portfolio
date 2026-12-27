@@ -1,0 +1,71 @@
+---
+import { Font } from "astro:assets";
+import Contact from "@/components/Contact.astro";
+import Header from "@/components/Header.astro";
+import { me } from "@/config/me";
+import { absolute, breadcrumbs, pagePath, shareImage, type Crumb } from "@/lib/site";
+import "@/styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Parents and the page itself, without Home. Left out on the home page and on errors. */
+  trail?: Crumb[];
+  /** More schema.org nodes for this page. */
+  schema?: object[];
+  type?: "website" | "article" | "profile";
+  index?: boolean;
+  /** The colour of the light on the wall of this page. */
+  light?: string;
+}
+
+const { title, description, trail, schema = [], type = "website", index = true, light } = Astro.props;
+const path = pagePath(Astro.url.pathname);
+const graph = [...schema, ...(trail ? [breadcrumbs(trail)] : [])];
+const picture = shareImage(index ? path : "/");
+---
+
+<!doctype html>
+<html lang="en" style={light && `--lamp: ${light}`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {index ? <link rel="canonical" href={absolute(path)} /> : <meta name="robots" content="noindex" />}
+
+    <Font cssVariable="--font-anybody" preload />
+    <Font cssVariable="--font-studio-text" preload />
+
+    <meta name="theme-color" content="#d0d5d3" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:site_name" content={me.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={absolute(index ? path : "/")} />
+    <meta property="og:image" content={picture} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {
+      graph.length > 0 && (
+        <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")} />
+      )
+    }
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a href="#content" class="sr-only z-20 bg-ink px-5 py-3 text-paper focus:not-sr-only focus:absolute focus:left-4 focus:top-4">Skip to the content</a>
+    <slot name="behind" />
+    <Header path={path} />
+    <main id="content" tabindex="-1" class="relative flex-1 outline-none">
+      <slot />
+    </main>
+    <Contact home={path === "/"} />
+  </body>
+</html>

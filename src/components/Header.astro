@@ -1,0 +1,46 @@
+---
+import { me } from "@/config/me";
+
+interface Props {
+  path: string;
+}
+const { path } = Astro.props;
+const links = [
+  { name: "Work", to: "/work" },
+  { name: "About", to: "/about" },
+  { name: "CV", to: "/cv" },
+  { name: "Contact", to: "#contact" },
+];
+const here = (to: string) => (path === to ? "page" : path.startsWith(`${to}/`) ? "true" : undefined);
+---
+
+<header class="wide absolute inset-x-0 top-0 z-10 flex h-16 items-center justify-between gap-4 md:h-20">
+  <a href="/" class="py-3 font-semibold" aria-label={`${me.name}, start page`} aria-current={here("/")}>
+    {me.first}<span class="hidden sm:inline">&nbsp;{me.last}</span>
+  </a>
+  <nav aria-label="Main">
+    <ul class="flex gap-4 sm:gap-8">
+      {
+        links.map(({ name, to }) => (
+          <li>
+            <a href={to} aria-current={here(to)} class="nav block py-3 font-medium">
+              {name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .nav {
+    text-decoration: underline 2px transparent;
+    text-underline-offset: 0.4em;
+    transition: text-decoration-color 140ms ease-out;
+  }
+  .nav:hover,
+  .nav[aria-current] {
+    text-decoration-color: currentColor;
+  }
+</style>
