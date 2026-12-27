@@ -1,0 +1,25 @@
+---
+import { Picture } from "astro:assets";
+import { stills } from "@/lib/stills";
+
+interface Props {
+  name: string;
+  /** At the top of a page. */
+  eager?: boolean;
+  class?: string;
+}
+const { name, eager, class: className } = Astro.props;
+const wide = stills[name].width / stills[name].height > 1.8;
+---
+
+<Picture
+  src={stills[name]}
+  alt=""
+  widths={[720, 1100, 1600]}
+  sizes={wide ? "96vw" : "(min-width: 56rem) 54rem, 92vw"}
+  formats={["avif"]}
+  fallbackFormat="webp"
+  quality={52}
+  loading={eager ? "eager" : "lazy"}
+  class={className}
+/>

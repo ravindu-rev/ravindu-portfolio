@@ -1,0 +1,26 @@
+---
+import { getPositions, period } from "@/lib/content";
+
+interface Props {
+  class?: string;
+}
+const positions = await getPositions();
+---
+
+<ol class:list={["border-t-2 border-ink", Astro.props.class]}>
+  {
+    positions.map(({ data }) => (
+      <li class="grid gap-x-8 gap-y-1 border-b border-rule py-5 md:grid-cols-[15rem_1fr_1.1fr] md:items-baseline">
+        <p class="text-muted md:order-none">{period(data)}</p>
+        <h3 class="type-item">
+          {data.role}
+          <span class="mt-1 block font-text text-lg font-medium">
+            {data.company}
+            {data.type === "contract" && ", contract"}
+          </span>
+        </h3>
+        {data.note && <p class="text-copy">{data.note}</p>}
+      </li>
+    ))
+  }
+</ol>

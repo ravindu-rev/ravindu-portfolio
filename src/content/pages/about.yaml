@@ -1,0 +1,55 @@
+title: About Ravindu Wijegunawardhana, software engineer
+description: >-
+  How I went from one data service to event platforms, Kubernetes on bare metal and my own company, and the working
+  habits I can back with something I did.
+heading: About me
+sections:
+- heading: How I got here
+  text: |
+    I joined Fidenz Technologies in May 2023 as an associate software engineer. There I built a service that collects data from many outside sources, some once a day and some in real time, and brings it into one format. In August 2024 I was promoted to software engineer. Since then I have designed an event platform on Kafka and set up a production Kubernetes cluster on bare servers.
+
+    Alongside that job I have taken two contracts. At Swifta I was the only architect of an MVP, the first version of a product. Since April 2026 I have been a senior engineer at Transmedia, where I work on ProPDF, a PDF product sold as a service.
+- heading: How I work
+  points:
+  - title: Decisions are written down, with their price.
+    text: >-
+      Ruralz, my API gateway, had 17 decision records before it had any code. Each one lists the options, the choice
+      and what the choice costs.
+  - title: A test has to show that it can fail.
+    text: >-
+      After I fixed a kind of bug in my PDF engine, I put it back on purpose and counted the tests that noticed.
+      If none did, the tests were not checking what they claimed.
+  - title: Every service gets alerts.
+    text: >-
+      I monitored a cloud shop platform with alerts on every service, down to the messaging and storage frameworks.
+  - title: Coding agents work under written rules.
+    text: >-
+      At Transmedia I set up Claude Code together with documentation of the project. In my PDF engine, one of the
+      rules is that no test may be weakened to make a build pass.
+- heading: Leading and mentoring
+  text: >-
+    I was the lead developer of a media system for a warehouse train. I owned the project from start to finish and
+    directed a QA engineer and a project manager. On a cloud shop platform I reviewed code for most of the engineers
+    on the team, and I trained and mentored a trainee software engineer. At Transmedia I lead the architecture and
+    stack decisions.
+- heading: Revington
+  text: >-
+    Revington is the company I founded. We turn ideas into products. Three of them are open source: the PDF engine
+    tinker-pdf, the code map Sightline and the API gateway Ruralz. The other three are Ariel, an AI agent for coding
+    and research that agrees on a price first, the event guide IslandLive, and Suwora, a healthcare system that
+    is still in development.
+- heading: Studying alongside the job
+  text: >-
+    I am doing an MSc in Computer Science at Wrexham University alongside all of this. I expect to finish in October
+    2027.
+facts:
+- label: Now
+  value: Fidenz Technologies, and a contract at Transmedia
+- label: Founder of
+  value: Revington
+- label: Based in
+  value: "Sri Lanka, UTC+5:30, working remotely"
+- label: Studying
+  value: MSc in Computer Science, Wrexham University
+- label: Languages
+  value: English (professional), Sinhala (native)

@@ -1,0 +1,164 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import Still from "@/components/Still.astro";
+import { me } from "@/config/me";
+import Base from "@/layouts/Base.astro";
+import { getPage, getWork, type Work } from "@/lib/content";
+import { absolute, shareImage } from "@/lib/site";
+import { stills } from "@/lib/stills";
+
+export const getStaticPaths = (async () => {
+  const works = [...(await getWork("job")), ...(await getWork("own"))].filter((w) => w.data.page);
+  return works.map((work, i) => ({ params: { slug: work.id }, props: { work, next: works[(i + 1) % works.length] } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  work: Work;
+  next: Work;
+}
+const { work, next } = Astro.props;
+const { data, id } = work;
+const { Content } = await render(work);
+const { heading } = await getPage("workPage");
+const story = (await getPage("home")).stories.find((s) => s.project.id === id);
+/** The drawing from the home page: a very wide one stands under the title, the others beside it. */
+const picture = story && stills[id];
+const wide = picture && picture.width / picture.height > 1.8;
+const facts = [
+  { label: "Role", value: data.role },
+  { label: data.kind === "job" ? "Company" : "Product of", value: data.kind === "job" ? data.company : me.company.name },
+  { label: "Period", value: data.period },
+  { label: "Result", value: data.result },
+  { label: "Tools", value: data.tools.join(", ") },
+].filter((f) => f.value);
+const schema = {
+  "@type": "TechArticle",
+  headline: data.title,
+  description: data.description,
+  image: shareImage(`/work/${id}`),
+  mainEntityOfPage: absolute(`/work/${id}`),
+  inLanguage: "en",
+  author: { "@type": "Person", "@id": `${me.url}/#person`, name: me.name, url: `${me.url}/` },
+};
+---
+
+<Base
+  title={data.seoTitle!}
+  description={data.description!}
+  type="article"
+  light={data.light}
+  schema={[schema]}
+  trail={[
+    { name: heading, path: "/work" },
+    { name: data.title, path: `/work/${id}` },
+  ]}
+>
+  <article class="wide pt-28 md:pt-36">
+    <div class:list={["top", { beside: picture && !wide }]}>
+      <header>
+        <p><a class="link" href="/work">{heading}</a></p>
+        <h1 class="title mt-5">{data.title}</h1>
+        <p class="type-lead mt-7 max-w-[40rem]">{data.summary}</p>
+      </header>
+      {
+        picture && (
+          <figure style={`--ratio: ${picture.width / picture.height}`}>
+            <Still name={id} eager />
+            <figcaption class="type-small mt-4 max-w-[42rem] text-muted">{story!.caption}</figcaption>
+          </figure>
+        )
+      }
+    </div>
+    <div class="body mt-14 md:mt-20">
+      <aside aria-label="Facts">
+        <dl>
+          {
+            facts.map(({ label, value }) => (
+              <div>
+                <dt class="type-small text-muted">{label}</dt>
+                <dd class="font-medium">{value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        {
+          data.links.length > 0 && (
+            <ul class="mt-6 grid justify-items-start gap-3">
+              {data.links.map(({ label, url }) => (
+                <li>
+                  <a class="link" href={url}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </aside>
+      <div class="prose"><Content /></div>
+    </div>
+    <p class="mt-20 border-t-2 border-ink pt-6 md:mt-28">
+      Next project
+      <a class="next" href={`/work/${next.id}`}>{next.data.title}</a>
+    </p>
+  </article>
+</Base>
+
+<style>
+  .title {
+    max-width: 17ch;
+    font-weight: 900;
+    font-stretch: 54%;
+    font-size: clamp(3.25rem, 9vw, 8rem);
+    line-height: 0.88;
+  }
+  .top {
+    display: grid;
+    gap: 3.5rem clamp(2rem, 5vw, 6rem);
+  }
+  figure {
+    width: min(100%, calc(78svh * var(--ratio)));
+  }
+  .body {
+    display: grid;
+    gap: 3rem clamp(3rem, 8vw, 9rem);
+  }
+  dl {
+    display: grid;
+    gap: 1rem;
+  }
+  .next {
+    display: block;
+    margin-top: 0.5rem;
+    font-family: var(--font-head);
+    font-weight: 860;
+    font-stretch: 58%;
+    font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+    line-height: 0.96;
+    text-wrap: balance;
+  }
+  .next:hover {
+    text-decoration: underline 3px;
+    text-underline-offset: 0.12em;
+  }
+  @media (min-width: 56rem) {
+    .beside {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
+    .beside figure {
+      justify-self: end;
+    }
+    .beside .title {
+      font-size: clamp(3.25rem, 7.4vw, 7.5rem);
+    }
+    .body {
+      grid-template-columns: 17rem minmax(0, 42rem);
+    }
+    aside {
+      position: sticky;
+      top: 2.5rem;
+      align-self: start;
+    }
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getProject } from "@/lib/content";
+
+interface Props {
+  text: CollectionEntry<"home">["data"]["products"];
+}
+const { text } = Astro.props;
+const products = await Promise.all(
+  text.items.map(async ({ project, line }) => {
+    const { id, data } = await getProject(project);
+    return { line, name: data.name!, light: data.light!, to: data.page ? `/work/${id}` : `/work#${id}` };
+  }),
+);
+---
+
+<section class="wide pb-(--section)">
+  <h2 class="type-section">{text.heading}</h2>
+  <p class="type-lead mt-5 max-w-[42rem]">{text.intro}</p>
+  <ul class="mt-10 border-t-2 border-ink">
+    {
+      products.map(({ name, line, light, to }) => (
+        <li class="border-b border-rule">
+          <a href={to} data-light={light} class="product" style={`--patch: ${light}`}>
+            <span class="name">{name}</span>
+            <span class="text-copy">{line}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .product {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.25rem 2rem;
+    align-items: center;
+    padding-block: 1.125rem;
+  }
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-family: var(--font-head);
+    font-weight: 860;
+    font-stretch: 58%;
+    font-size: clamp(2.25rem, 4.4vw, 4rem);
+    line-height: 1;
+  }
+  .name::before {
+    content: "";
+    width: 0.62em;
+    height: 0.62em;
+    flex: none;
+    border-radius: 0.1875rem;
+    background: var(--patch);
+  }
+  .product:hover .name {
+    text-decoration: underline 3px;
+    text-underline-offset: 0.12em;
+  }
+  @media (min-width: 56rem) {
+    .product {
+      grid-template-columns: 1fr 1.05fr;
+    }
+  }
+</style>

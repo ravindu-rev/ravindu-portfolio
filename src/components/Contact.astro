@@ -1,0 +1,93 @@
+---
+import Portrait from "@/components/Portrait.astro";
+import { me } from "@/config/me";
+import { getPage } from "@/lib/content";
+
+interface Props {
+  /** On the home page the person stands here again. */
+  home?: boolean;
+}
+const { home = false } = Astro.props;
+const { heading, intro } = await getPage("contact");
+const elsewhere = [
+  { name: "GitHub", to: me.github },
+  { name: "LinkedIn", to: me.linkedin },
+  { name: me.company.name, to: me.company.url },
+];
+---
+
+<footer id="contact" class:list={["contact wide relative", { home }]}>
+  <div class="words">
+    <h2 class="type-page">{heading}</h2>
+    <p class="type-lead mt-6 max-w-[30rem]">{intro}</p>
+    <p class="mt-8"><a class="mail link" href={`mailto:${me.email}`}>{me.email}</a></p>
+    <ul class="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+      {
+        elsewhere.map(({ name, to }) => (
+          <li>
+            <a class="link" href={to} rel={to === me.company.url ? undefined : "me"}>
+              {name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <p class="type-small small">© {new Date().getFullYear()} {me.name}. This site sets no cookies and does not track you.</p>
+  {
+    home && (
+      <div class="person" data-stage="contact">
+        <Portrait alt="" sizes="(min-width: 56rem) 34rem, 86vw" />
+      </div>
+    )
+  }
+</footer>
+
+<style>
+  .contact {
+    padding-top: var(--section);
+    padding-bottom: 2rem;
+  }
+  .mail {
+    font-size: clamp(1.125rem, 2.2vw, 1.75rem);
+  }
+  .small {
+    margin-top: 4.5rem;
+    color: var(--color-muted);
+  }
+  .home {
+    overflow: clip;
+  }
+  .person {
+    position: relative;
+    width: min(86vw, 24rem);
+    aspect-ratio: 1150 / 1480; /* the lower part is cut off by the end of the page */
+    margin: 3rem auto -2rem;
+  }
+  .person :global(img) {
+    height: auto;
+  }
+  @media (min-width: 56rem) {
+    .home {
+      display: flex;
+      min-height: 100svh;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .home .words,
+    .home .small {
+      max-width: 50vw;
+    }
+    .home .person {
+      position: absolute;
+      right: max(4vw, calc(50vw - 44rem));
+      bottom: 0;
+      height: min(92svh, 60rem);
+      width: auto;
+      margin: 0;
+    }
+  }
+  :global([data-studio="live"]) .person {
+    opacity: 0;
+  }
+</style>

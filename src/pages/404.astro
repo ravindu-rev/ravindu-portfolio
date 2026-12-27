@@ -1,0 +1,17 @@
+---
+import Base from "@/layouts/Base.astro";
+import { getPage } from "@/lib/content";
+
+const text = await getPage("notFound");
+---
+
+<Base title={text.title} description={text.description} index={false}>
+  <div class="wide pt-28 md:pt-36">
+    <h1 class="type-page max-w-[9ch]">{text.heading}</h1>
+    <p class="type-lead mt-8 max-w-[34rem]">{text.text}</p>
+    <p class="mt-8 flex flex-wrap gap-3">
+      <a class="button" href="/work">See my work</a>
+      <a class="button button-line" href="/">Go to the start page</a>
+    </p>
+  </div>
+</Base>

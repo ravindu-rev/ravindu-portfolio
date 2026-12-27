@@ -1,0 +1,262 @@
+---
+import { render } from "astro:content";
+import { me } from "@/config/me";
+import Base from "@/layouts/Base.astro";
+import { getPage, getPositions, getProject, period } from "@/lib/content";
+import { absolute, person } from "@/lib/site";
+
+const text = await getPage("cvPage");
+const positions = await Promise.all((await getPositions()).map(async (p) => ({ ...p.data, Content: (await render(p)).Content })));
+const projects = await Promise.all(text.projects.map(getProject));
+const plain = (url: string) => url.replace(/^https:\/\/(www\.)?/, "");
+---
+
+<Base title={text.title} description={text.description} type="profile" schema={[{ "@type": "ProfilePage", mainEntity: person }]} trail={[{ name: text.heading, path: "/cv" }]}>
+  <div class="cv wide pt-28 md:pt-36">
+    <header>
+      <h1><span class="type-page screen">{text.heading}</span><span class="sr-only screen"> of </span><span class="who">{me.name}</span></h1>
+      <p class="type-lead mt-7 max-w-[46rem]">{text.summary}</p>
+      <p class="screen mt-8"><a class="button" href={me.cv} download>Download as PDF</a></p>
+      <p class="paper contact">
+        {me.role} · Sri Lanka, UTC+5:30, remote · <a href={me.url}>{plain(me.url)}</a><br />
+        <a href={`mailto:${me.email}`}>{me.email}</a> · <a href={me.github}>{plain(me.github)}</a> · <a href={me.linkedin}>{plain(me.linkedin)}</a>
+      </p>
+    </header>
+
+    <section>
+      <h2>Experience</h2>
+      <div>
+        {
+          positions.map(({ role, company, type, note, Content, ...dates }) => (
+            <article>
+              <h3>
+                {role}, {company}
+                {type === "contract" && " (contract)"}
+              </h3>
+              <p class="when">
+                {period(dates)}
+                {note && `. ${note}`}
+              </p>
+              <Content />
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected projects</h2>
+      <div>
+        {
+          projects.map(({ id, data }) => (
+            <article>
+              <h3>{data.page ? <a href={absolute(`/work/${id}`).replace(me.url, "")}>{data.title}</a> : data.title}</h3>
+              <p>{data.summary}</p>
+              <p class="when">{data.tools.join(", ")}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <dl>
+        {
+          text.skills.map(({ group, items }) => (
+            <div>
+              <dt>{group}</dt>
+              <dd>{items.join(", ")}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div>
+        {
+          text.education.map(({ degree, school, status }) => (
+            <article>
+              <h3>
+                {degree}, {school}
+              </h3>
+              <p class="when">{status}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <p>{text.languages.map(({ name, level }) => `${name} (${level.toLowerCase()})`).join(", ")}</p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .who {
+    display: block;
+    margin-top: 1rem;
+    font-family: var(--font-text);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  .paper {
+    display: none;
+  }
+  section {
+    display: grid;
+    gap: 1rem 3rem;
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid var(--color-ink);
+  }
+  h2 {
+    font-weight: 860;
+    font-stretch: 58%;
+    font-size: clamp(2rem, 3.5vw, 3.25rem);
+    line-height: 0.96;
+  }
+  article + article {
+    margin-top: 2.25rem;
+  }
+  h3 {
+    font-family: var(--font-text);
+    font-size: 1.25rem;
+    font-weight: 650;
+    line-height: 1.35;
+  }
+  h3 a {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.22em;
+  }
+  .when {
+    color: var(--color-muted);
+  }
+  article :global(ul) {
+    margin-top: 0.75rem;
+    padding-left: 1.1rem;
+    list-style: square;
+    color: var(--color-copy);
+  }
+  article :global(li + li) {
+    margin-top: 0.45rem;
+  }
+  dl {
+    display: grid;
+    gap: 0.9rem;
+  }
+  dt {
+    font-weight: 650;
+  }
+  dd {
+    color: var(--color-copy);
+  }
+  @media (min-width: 56rem) {
+    section {
+      grid-template-columns: 1fr minmax(0, 2.4fr);
+    }
+    dl > div {
+      display: grid;
+      grid-template-columns: 15rem 1fr;
+      gap: 1rem;
+    }
+  }
+
+  /* The PDF is this page, printed. One column, so that hiring software reads it in the right order. */
+  @media print {
+    @page {
+      size: A4;
+      margin: 13mm 15mm 12mm;
+    }
+    .screen {
+      display: none;
+    }
+    .paper {
+      display: block;
+    }
+    .cv {
+      padding: 0;
+      font-size: 9.1pt;
+      line-height: 1.36;
+    }
+    header {
+      display: flex;
+      flex-direction: column;
+    }
+    .who {
+      margin: 0;
+      font-family: var(--font-head);
+      font-weight: 900;
+      font-stretch: 54%;
+      font-size: 27pt;
+      line-height: 1;
+      word-spacing: 0.12em;
+    }
+    .contact {
+      order: 1;
+      margin-top: 1.5mm;
+      line-height: 1.45;
+    }
+    .contact a {
+      white-space: nowrap;
+    }
+    header .type-lead {
+      order: 2;
+      max-width: none;
+      margin-top: 3mm;
+      font-size: 9.6pt;
+      line-height: 1.4;
+    }
+    section {
+      display: block;
+      margin-top: 4.2mm;
+      padding-top: 0;
+      border: 0;
+    }
+    h2 {
+      margin-bottom: 1.6mm;
+      padding-bottom: 0.8mm;
+      border-bottom: 1.2pt solid var(--color-ink);
+      font-size: 14pt;
+      word-spacing: 0.12em;
+      break-after: avoid;
+    }
+    h3 {
+      font-size: 9.6pt;
+      break-after: avoid;
+    }
+    h3 a {
+      text-decoration: none;
+    }
+    article {
+      break-inside: avoid;
+    }
+    article + article {
+      margin-top: 2.4mm;
+    }
+    article :global(ul) {
+      margin-top: 0.6mm;
+      padding-left: 3.6mm;
+    }
+    article :global(li + li) {
+      margin-top: 0.3mm;
+    }
+    dl {
+      gap: 0.5mm;
+    }
+    dl > div {
+      display: block;
+    }
+    dt,
+    dd {
+      display: inline;
+    }
+    dt::after {
+      content: ": ";
+    }
+  }
+</style>

@@ -1,0 +1,75 @@
+title: Ravindu Wijegunawardhana, senior software engineer
+description: >-
+  Senior software engineer in Sri Lanka, working remotely. Event platforms on Kafka, Kubernetes on bare metal, faster
+  databases and a PDF engine in Rust.
+portraitAlt: >-
+  Ravindu Wijegunawardhana stands in front of a light gray studio wall in a black shirt with rolled-up sleeves,
+  smiles slightly and raises one hand in a rock sign.
+hero:
+  role: Senior software engineer
+  line: I build whole systems, from bare metal to the product on top.
+  cv: Download CV
+  email: Email me
+  card: My own products, each with a light of its own
+stories:
+- project: kafka-event-platform
+  title: One event, read by up to ten programs
+  text: >-
+    Six data sources send high volumes of events, and each source has 5 to 10 programs that need them. At Fidenz
+    I designed the platform in between. It is built on Kafka: a source writes each event once, and every program
+    reads it at its own speed. The stored events are also the record of what happened, which is called event sourcing.
+  caption: >-
+    Every point is an event. They come from six sources, and each source is read by 5 to 10 programs.
+  link: How the platform is designed
+- project: bare-metal-kubernetes
+  title: Production Kubernetes without a cloud
+  text: >-
+    Kubernetes keeps programs running across several machines. In a cloud, somebody else supplies the machines,
+    the network and the storage. At Fidenz I set all of this up alone, on a small number of bare servers. The result
+    is a production cluster that grows to five nodes on its own and keeps running when a part of it fails.
+  caption: Five machines run the programs, and three storage clusters hold the data.
+  link: What takes the place of the cloud
+- project: four-hours-to-45-minutes
+  title: From over four hours to under 45 minutes
+  text: >-
+    A critical workflow in an old SQL Server database took more than four hours. After my redesign it finished in
+    under 45 minutes, so every run gives back more than three hours. I rebuilt its data operations around a state-management
+    model and refactored the procedures and queries that do the work.
+  caption: One point is one second and one column is one minute. Of 14,400 seconds, 2,700 stay.
+  link: What I changed in the database
+- project: tinker-pdf
+  title: The same PDF page, down to the last pixel
+  text: >-
+    tinker-pdf is an open-source engine that opens, draws, edits and writes PDF files. I am building it from scratch
+    in Rust, without third-party packages. It even works out its own sines and logarithms, because computers can
+    disagree in the last digit. That is why its test pages have identical pixels on Linux, macOS, Windows and in
+    the browser format WebAssembly.
+  caption: >-
+    Every point is one pixel of a page. Its size shows how much of that pixel the letter covers.
+  link: Why the pixels match
+experience:
+  heading: Jobs and contracts
+  intro: >-
+    I have been at Fidenz Technologies since May 2023. Alongside that job I have taken two contracts, first for
+    Swifta and now for Transmedia.
+  link: The full CV
+products:
+  heading: Products of my own
+  intro: >-
+    I founded Revington, where we turn ideas into products. Three of these six are open source, so you can read
+    the code and the decisions behind it.
+  items:
+  - project: tinker-pdf
+    line: A PDF engine in Rust that draws its test pages identically on four systems.
+  - project: sightline
+    line: >-
+      A map of a code base that shows what a change can reach, for C#, TypeScript and JavaScript.
+  - project: ruralz
+    line: An API gateway in Go that keeps working when the system that manages it is down.
+  - project: ariel
+    line: >-
+      Coding and research by an AI agent, with a price and a cap you accept first. In early access.
+  - project: suwora
+    line: "A healthcare system that shares a patient's data only with consent. In development."
+  - project: islandlive
+    line: An event guide that started in Sri Lanka. The tickets stay with the official sellers.

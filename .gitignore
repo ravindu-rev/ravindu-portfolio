@@ -137,3 +137,18 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# build output
+dist/
+.astro/
+.cloudflare/
+.output/
+.wrangler/
+
+# secrets and private files, never in this public repository
+.dev.vars
+.dev.vars.*
+.secrets
+.secrets.*
+*.pdf
+!public/ravindu-wijegunawardhana-cv.pdf

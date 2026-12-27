@@ -1,0 +1,22 @@
+---
+import { Picture } from "astro:assets";
+import portrait from "@/assets/portrait.webp";
+
+interface Props {
+  alt: string;
+  sizes: string;
+  /** The first thing on the page, loaded before everything else. */
+  first?: boolean;
+}
+const { alt, sizes, first } = Astro.props;
+---
+
+<Picture src={portrait} {alt} {sizes} widths={[480, 720, 1040]} formats={["avif"]} fallbackFormat="webp" quality={58} loading={first ? "eager" : "lazy"} fetchpriority={first ? "high" : undefined} decoding="async" class="portrait block h-full w-full" />
+
+<style>
+  /* The shadow on the wall. --cast says how far it falls. */
+  .portrait {
+    --by: var(--cast, 2.75rem);
+    filter: drop-shadow(calc(var(--by) * -1) calc(var(--by) * 0.55) calc(var(--by) * 0.73) rgb(20 21 21 / 0.36));
+  }
+</style>
