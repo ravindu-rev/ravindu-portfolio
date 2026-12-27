@@ -1,0 +1,89 @@
+title: CV of Ravindu Wijegunawardhana, software engineer
+description: >-
+  CV of a senior software engineer: event platforms on Kafka, Kubernetes on bare metal, C#, Java and Rust, with
+  positions, projects, skills and education.
+heading: CV
+summary: >-
+  I own backend systems and platforms end to end, from bare-metal Kubernetes to the product on top. I designed a
+  Kafka event-sourcing platform, set up a highly available on-premises cluster alone, cut a SQL Server workflow
+  from over four hours to under 45 minutes, and led a product team including QA and project management.
+skills:
+- group: Languages
+  items:
+  - "C#"
+  - Java
+  - Rust (including WebAssembly)
+  - SQL
+  - Go
+  - TypeScript
+- group: Messaging and data
+  items:
+  - Kafka
+  - Microsoft SQL Server
+  - PostgreSQL
+  - RabbitMQ
+  - Redis
+  - MongoDB
+  - HiveMQ (MQTT)
+  - Supabase
+- group: Infrastructure
+  items:
+  - Kubernetes (bare metal and managed)
+  - Docker
+  - Helm
+  - MAAS
+  - Juju
+  - Ceph
+  - Cilium
+  - MetalLB
+- group: Backend
+  items:
+  - .NET
+  - Event sourcing
+  - Microservices
+  - Critter Stack (Marten, Wolverine)
+- group: Observability
+  items:
+  - Prometheus
+  - Grafana
+  - Loki
+  - ELK
+  - Alerting on service and framework metrics
+- group: Cloud and infrastructure as code
+  items:
+  - Azure
+  - GCP
+  - AWS (S3)
+  - Pulumi
+- group: Frontend
+  items:
+  - React
+  - Next.js
+  - Vue (micro-frontends with Module Federation)
+  - Flutter
+- group: Platform and tooling
+  items:
+  - GitHub Actions
+  - Stripe
+  - WorkOS
+  - KrakenD
+  - Playwright
+  - AI coding tools (Claude Code)
+projects:
+- four-hours-to-45-minutes
+- in-vehicle-media
+- ship-data-platform
+- cloud-e-commerce
+- tinker-pdf
+- ruralz
+- sightline
+- suwora
+education:
+- degree: MSc in Computer Science
+  school: Wrexham University
+  status: In progress, expected October 2027
+languages:
+- name: English
+  level: Professional
+- name: Sinhala
+  level: Native
